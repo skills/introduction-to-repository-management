@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "截问 - Screenshot Q&A",
+  "version": "1.0.0",
+  "description": "截取当前页面并向 AI 提问。",
+  "action": {
+    "default_title": "截问：截图问答",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ]
+}
