@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>截问设置</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="settings-card">
+      <a class="back-link" href="popup.html">← 截问</a>
+      <div class="heading">
+        <span class="brand-mark" aria-hidden="true">问</span>
+        <div>
+          <p class="eyebrow">PERSONAL AI SETTINGS</p>
+          <h1>连接你的 AI</h1>
+        </div>
+      </div>
+      <p class="intro">配置一个兼容 OpenAI Chat Completions 格式、支持图片输入的 AI 服务。</p>
+
+      <form id="settings-form">
+        <label for="endpoint">API 地址</label>
+        <input id="endpoint" name="endpoint" type="url" required
+          placeholder="https://api.openai.com/v1/chat/completions">
+        <p class="field-hint">例如 OpenAI、兼容服务，或本机运行的视觉模型 API。</p>
+
+        <label for="api-key">API 密钥 <span class="optional">可选</span></label>
+        <input id="api-key" name="api-key" type="password" autocomplete="off"
+          placeholder="粘贴你的 API 密钥">
+        <p class="field-hint">密钥保存在此浏览器的本地扩展存储中，不会写入项目文件。</p>
+
+        <label for="model">模型名称</label>
+        <input id="model" name="model" type="text" required value="gpt-4o-mini"
+          placeholder="例如 gpt-4o-mini">
+        <p class="field-hint">请填写支持图片理解的模型名称。</p>
+
+        <button id="save-button" type="submit">保存设置</button>
+        <p id="settings-message" class="settings-message" role="status" aria-live="polite"></p>
+      </form>
+
+      <aside class="notice">
+        <strong>关于隐私与权限</strong>
+        <p>保存时，Chrome 会请求允许扩展连接 API 地址所在的网站。截图和问题只会在你点击“询问 AI”后发送到该地址。</p>
+        <p>本地扩展存储不是加密密钥库；请勿在共享浏览器中保存敏感密钥，并遵循 AI 服务提供方的数据政策。</p>
+      </aside>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

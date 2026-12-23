@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>截问 - 截图问答</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="panel">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">问</span>
+          <div>
+            <h1>截问</h1>
+            <p>看见内容，就能提问</p>
+          </div>
+        </div>
+        <button id="settings-button" class="icon-button" type="button" aria-label="打开设置" title="设置">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+            <path d="m19.4 13.5 1.1.8-1.1 1.9-1.3-.5a7.6 7.6 0 0 1-1.5.9l-.2 1.4h-2.2l-.3-1.4a7.6 7.6 0 0 1-1.7 0l-.7 1.2-1.9-1.1.5-1.3a7.6 7.6 0 0 1-.9-1.5l-1.4-.2v-2.2l1.4-.3a7.6 7.6 0 0 1 0-1.7L6 8.8l1.1-1.9 1.3.5a7.6 7.6 0 0 1 1.5-.9l.2-1.4h2.2l.3 1.4a7.6 7.6 0 0 1 1.7 0l.7-1.2 1.9 1.1-.5 1.3a7.6 7.6 0 0 1 .9 1.5l1.4.2v2.2l-1.4.3a7.6 7.6 0 0 1 0 1.6Z"/>
+          </svg>
+        </button>
+      </header>
+
+      <section class="capture-section" aria-labelledby="capture-heading">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">第 1 步</span>
+            <h2 id="capture-heading">截取当前页面</h2>
+          </div>
+          <span id="capture-status" class="status-badge">尚未截图</span>
+        </div>
+        <button id="capture-button" class="capture-button" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7.5h3l1.3-2h7.4l1.3 2h3v11H4z"/>
+            <circle cx="12" cy="13" r="3.5"/>
+          </svg>
+          <span id="capture-button-label">截取此页面</span>
+          <span class="button-arrow" aria-hidden="true">↗</span>
+        </button>
+        <figure id="preview-frame" class="preview-frame hidden">
+          <img id="screenshot-preview" alt="当前页面截图预览">
+        </figure>
+        <p class="hint">只截取当前可见区域；页面会发送给你配置的 AI 服务。</p>
+      </section>
+
+      <form id="question-form" class="question-section">
+        <label for="question" class="section-label">
+          <span class="eyebrow">第 2 步</span>
+          <span>你想了解什么？</span>
+        </label>
+        <textarea id="question" rows="3" maxlength="2000" placeholder="例如：这张图表说明了什么？" required></textarea>
+        <div class="form-footer">
+          <span id="question-count" class="character-count">0 / 2000</span>
+          <button id="ask-button" class="ask-button" type="submit" disabled>
+            <span id="ask-button-label">请先截图</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </form>
+
+      <p id="message" class="message hidden" role="status" aria-live="polite"></p>
+
+      <section id="answer-section" class="answer-section hidden" aria-labelledby="answer-heading">
+        <div class="answer-heading">
+          <span class="answer-spark" aria-hidden="true">✦</span>
+          <h2 id="answer-heading">AI 的回答</h2>
+        </div>
+        <p id="answer" class="answer-text"></p>
+      </section>
+
+      <footer>
+        <span class="privacy-dot" aria-hidden="true"></span>
+        <span>截图只会发送到你设置的 AI 服务</span>
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
